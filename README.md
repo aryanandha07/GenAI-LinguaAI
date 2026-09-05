@@ -1,1 +1,1 @@
-# GenAI-LinguAI-voice-analyzing-AI
+# GenAI-LinguaAI-voice-analyzing-AI
