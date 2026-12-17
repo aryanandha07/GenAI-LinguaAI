@@ -1,5 +1,8 @@
 venv/
+.venv/
 .env
+.streamlit/secrets.toml
 __pycache__/
 *.pyc
 .chroma/
+.DS_Store
