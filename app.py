@@ -17,8 +17,8 @@ from typing import Any, Dict, List, Tuple
 
 import streamlit as st
 from dotenv import load_dotenv
+from langchain_chroma import Chroma
 from langchain_community.document_loaders import PyPDFLoader
-from langchain_community.vectorstores import Chroma
 from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
@@ -254,6 +254,12 @@ def main() -> None:
         if uploaded_file and st.button("📥 Process Document", use_container_width=True):
             with st.spinner("Processing PDF and building vector index..."):
                 try:
+                    if st.session_state.vectorstore is not None:
+                        try:
+                            st.session_state.vectorstore.delete_collection()
+                        except Exception:
+                            pass
+
                     vectorstore, page_count, chunk_count = process_pdf(uploaded_file)
                     st.session_state.vectorstore = vectorstore
                     st.session_state.doc_stats = {
